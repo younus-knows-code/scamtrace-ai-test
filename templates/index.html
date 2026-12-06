@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080e1a">
+
+    <meta name="description"
+        content="ScamTrace AI - AI-powered digital scam investigation and threat intelligence platform.">
+
+    <title>ScamTrace AI | Digital Threat Intelligence</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">S</div>
+
+                <div>
+                    <h2>ScamTrace<span>AI</span></h2>
+                    <small>THREAT INTELLIGENCE</small>
+                </div>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+
+            <nav>
+                <a class="active" href="/">
+                    ◈ &nbsp; Investigation
+                </a>
+
+                <a href="#results">
+                    ◉ &nbsp; Intelligence Report
+                </a>
+
+                <a href="#about">
+                    ◈ &nbsp; About System
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="status-dot"></div>
+
+                Intelligence Engine
+
+                <span>ONLINE</span>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- TOP HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <span class="breadcrumb">
+                        WORKSPACE / INVESTIGATION
+                    </span>
+
+                    <h1>Digital Threat Investigation</h1>
+                </div>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    SYSTEM OPERATIONAL
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome">
+
+                <div>
+
+                    <span class="eyebrow">
+                        AI-POWERED THREAT INTELLIGENCE
+                    </span>
+
+                    <h2>
+                        Understand the attack.<br>
+                        <span>Stop the threat.</span>
+                    </h2>
+
+                    <p>
+                        Investigate suspicious digital communications,
+                        reconstruct potential attack strategies and
+                        understand the evidence behind every warning.
+                    </p>
+
+                </div>
+
+                <div class="shield">
+                    🛡️
+                </div>
+
+            </section>
+
+
+            <!-- INVESTIGATION SECTION -->
+            <section class="investigation">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            NEW INVESTIGATION
+                        </span>
+
+                        <h2>Submit suspicious evidence</h2>
+
+                    </div>
+
+                    <span class="live-badge">
+                        ● LIVE ANALYSIS
+                    </span>
+
+                </div>
+
+
+                <!-- INPUT TYPE TABS -->
+                <div class="tabs">
+
+                    <button class="tab active" data-type="message">
+                        Message
+                    </button>
+
+                    <button class="tab" data-type="email">
+                        Email
+                    </button>
+
+                    <button class="tab" data-type="url">
+                        Website URL
+                    </button>
+
+                </div>
+
+
+                <!-- INPUT AREA -->
+                <textarea
+                    id="content"
+                    placeholder="Paste suspicious messages, emails or website links here..."
+                    maxlength="10000"
+                    aria-label="Suspicious content to investigate"
+                ></textarea>
+
+
+                <!-- SAMPLE AND CLEAR BUTTONS -->
+                <div style="
+                    display:flex;
+                    gap:10px;
+                    margin-top:12px;
+                    flex-wrap:wrap;
+                ">
+
+                    <button
+                        type="button"
+                        onclick="loadSample()"
+                        style="
+                            background:#172b43;
+                            color:#38bdf8;
+                            border:1px solid #245078;
+                            padding:9px 14px;
+                            border-radius:7px;
+                            cursor:pointer;
+                            font-size:12px;
+                        "
+                    >
+                        ✦ Try Sample Attack
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="clearInvestigation()"
+                        style="
+                            background:transparent;
+                            color:#94a3b8;
+                            border:1px solid #334155;
+                            padding:9px 14px;
+                            border-radius:7px;
+                            cursor:pointer;
+                            font-size:12px;
+                        "
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+
+                <!-- INPUT FOOTER -->
+                <div class="input-footer">
+
+                    <span>
+                        Maximum 10,000 characters
+                    </span>
+
+                    <button id="analyzeBtn">
+                        Investigate Threat →
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESULTS SECTION -->
+            <section class="results" id="results">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            INVESTIGATION OUTPUT
+                        </span>
+
+                        <h2>Intelligence Report</h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DYNAMIC RESULT AREA -->
+                <div id="resultArea" class="result-placeholder">
+
+                    <div class="placeholder-icon">
+                        ⌕
+                    </div>
+
+                    <h3>Awaiting evidence</h3>
+
+                    <p>
+                        Submit suspicious content to generate
+                        an investigation report.
+                    </p>
+
+                    <p style="
+                        margin-top:10px;
+                        color:#64748b;
+                        font-size:12px;
+                    ">
+                        Powered by rule-based detection and Gemini AI.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer id="about">
+
+                <span>
+                    SCAMTRACE AI © 2026
+                </span>
+
+                <span>
+                    Digital Safety Intelligence Platform
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- SAMPLE ATTACK AND CLEAR FUNCTIONS -->
+    <script>
+
+        function loadSample() {
+
+            const textarea = document.getElementById("content");
+
+            const sampleMessage = `Dear Customer,
+
+We noticed an unusual login attempt from a new device.
+
+Your UPI transactions may be temporarily restricted.
+
+To avoid interruption of your banking services, complete the pending verification immediately using our secure customer portal:
+
+https://sbi-account-verification.example.com
+
+Please verify your banking credentials to restore access.
+
+Regards,
+Digital Banking Security Team`;
+
+            textarea.value = sampleMessage;
+
+            textarea.focus();
+
+            textarea.scrollTop = 0;
+        }
+
+
+        function clearInvestigation() {
+
+            const textarea = document.getElementById("content");
+
+            textarea.value = "";
+
+            textarea.focus();
+        }
+
+    </script>
+
+
+    <!-- EXISTING JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
